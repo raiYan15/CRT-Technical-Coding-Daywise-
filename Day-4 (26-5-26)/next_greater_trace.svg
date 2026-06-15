@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+  <rect width="100%" height="100%" fill="#ffffff" />
+  <style>
+    .title { font: bold 18px 'Segoe UI', Arial; fill: #111; }
+    .mono { font: 14px 'Courier New', monospace; fill: #111; }
+    .label { font: 13px 'Segoe UI', Arial; fill: #333; }
+    .box { fill: #f3f4f6; stroke: #cbd5e1; stroke-width:1; }
+    .step { fill: #eef2ff; stroke: #c7d2fe; stroke-width:1; }
+  </style>
+
+  <text x="20" y="30" class="title">Trace: nextGreaterElements([1, 2, 1])</text>
+
+  <!-- Header row showing arrays -->
+  <rect x="20" y="50" width="860" height="48" class="box" rx="6"/>
+  <text x="30" y="75" class="mono">nums = [1, 2, 1]</text>
+  <text x="230" y="75" class="mono">n = 3</text>
+  <text x="360" y="75" class="mono">res = [-1, -1, -1]</text>
+  <text x="620" y="75" class="mono">stack = []</text>
+
+  <!-- Steps rows -->
+  <!-- Row template: rectangle background and text lines -->
+
+  <!-- Initial state (before i=0) -->
+  <rect x="20" y="110" width="860" height="40" class="step" rx="6"/>
+  <text x="30" y="137" class="label">initial</text>
+  <text x="120" y="137" class="mono">i = - , cur = - , stack = [] , res = [-1, -1, -1]</text>
+
+  <!-- i = 0 -->
+  <rect x="20" y="160" width="860" height="40" class="step" rx="6"/>
+  <text x="30" y="187" class="label">i = 0</text>
+  <text x="120" y="187" class="mono">cur = nums[0] = 1, while: (stack empty) → no pop, push 0</text>
+  <text x="120" y="205" class="mono">stack = [0], res = [-1, -1, -1]</text>
+
+  <!-- i = 1 -->
+  <rect x="20" y="210" width="860" height="56" class="step" rx="6"/>
+  <text x="30" y="237" class="label">i = 1</text>
+  <text x="120" y="237" class="mono">cur = nums[1] = 2, while: nums[stack[-1]]=nums[0]=1 &lt; 2 → pop idx=0</text>
+  <text x="120" y="255" class="mono">res[0] = 2 → res = [2, -1, -1], stack = [] ; push 1 → stack = [1]</text>
+
+  <!-- i = 2 -->
+  <rect x="20" y="275" width="860" height="56" class="step" rx="6"/>
+  <text x="30" y="302" class="label">i = 2</text>
+  <text x="120" y="302" class="mono">cur = nums[2] = 1, while: nums[stack[-1]]=nums[1]=2 &lt; 1? false → no pop</text>
+  <text x="120" y="320" class="mono">push 2 → stack = [1, 2], res = [2, -1, -1]</text>
+
+  <!-- i = 3 (second pass) -->
+  <rect x="20" y="335" width="860" height="40" class="step" rx="6"/>
+  <text x="30" y="362" class="label">i = 3</text>
+  <text x="120" y="362" class="mono">cur = nums[0] = 1, while: nums[stack[-1]]=nums[2]=1 &lt; 1? false → no pop, (no push)</text>
+
+  <!-- i = 4 -->
+  <rect x="20" y="385" width="860" height="56" class="step" rx="6"/>
+  <text x="30" y="412" class="label">i = 4</text>
+  <text x="120" y="412" class="mono">cur = nums[1] = 2, while: nums[stack[-1]]=nums[2]=1 &lt; 2 → pop idx=2 → res[2]=2</text>
+  <text x="120" y="430" class="mono">stack = [1], now nums[1]=2 &lt; 2? false → stop (no push)</text>
+
+  <!-- Note about final result placed to the right -->
+  <rect x="20" y="448" width="860" height="60" class="box" rx="6"/>
+  <text x="30" y="476" class="mono">End: res = [2, -1, 2]  — interpretation: index0→2, index1→none(-1), index2→2</text>
+
+</svg>

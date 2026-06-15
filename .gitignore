@@ -1,0 +1,14 @@
+# Local automation logs
+logs/
+
+# Python artifacts
+__pycache__/
+*.pyc
+
+# Windows system files
+Thumbs.db
+desktop.ini
+
+# VS Code workspace/session files
+.vscode/*.code-workspace
+.vscode/settings.json
